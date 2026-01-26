@@ -15,7 +15,28 @@ class BookRetrieveSerializer(serializers.Serializer):
     description = serializers.CharField()
     price = serializers.IntegerField()
 
+class BookCreateSerializer(serializers.Serializer):
+    title = serializers.CharField(max_length=300)
+    description = serializers.CharField()
+    price = serializers.IntegerField()
 
+    def validate_price(self, value):
+        if value < 0:
+            raise serializers.ValidationError("Narx 0 dan kichik bo'lmasin")
+        return value
+
+    def validate_title(self, value):
+        if value=="Github":
+            raise serializers.ValidationError("Github bo'lmasin")
+        return value
+
+    def validate_description(self, value):
+        if value=="Gitlab":
+            raise serializers.ValidationError("Gitlab bo'lmasin")
+        return value
+
+    def create(self, validated_data):
+        return Book.objects.create(**validated_data)
 
 
 # class Person:

@@ -20,7 +20,8 @@ from django.urls import path, include
 urlpatterns = [
     path('api/v1/',include([
         path('admin/', admin.site.urls),
-        path('page/',include("page.urls"))
+        path('page/',include("page.urls")),
+        path('example/',include("example.urls"))
     ]))
 
 ]
